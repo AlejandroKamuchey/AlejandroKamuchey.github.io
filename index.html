@@ -130,11 +130,15 @@ html{scrollbar-color:var(--amber) var(--ground)}
 .pad img{width:70%}
 .base-card p{margin:0 0 14px;max-width:62ch;color:var(--bone-2);font-size:clamp(17px,1.25vw,19px)}
 .base-card .yr{color:var(--amber)}
-.base-card .down{display:inline-flex;gap:10px;align-items:center;color:var(--bone);font-weight:600;margin-top:4px}
+.rdata{display:flex;align-items:baseline;gap:14px;margin:4px 0 18px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:62ch}
+.rdata dt{color:var(--bone-3)}
+.rdata dd{margin:0;color:var(--amber);font-weight:780;font-size:clamp(20px,1.8vw,26px);font-variation-settings:var(--wide);letter-spacing:-.01em}
+.base-card .plink{margin:2px 0 18px}
+.base-card .down{display:flex;gap:10px;align-items:center;color:var(--bone);font-weight:600;margin-top:4px}
 .base-card .down svg{width:16px;height:16px;color:var(--amber)}
 
 /* ---------- route / projects ---------- */
-.route{position:relative;padding:clamp(20px,3vw,40px) 0 clamp(70px,9vw,120px)}
+.route{position:relative;overflow-x:clip;padding:clamp(20px,3vw,40px) 0 clamp(70px,9vw,120px)}
 .route-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .route-head p{margin:0;color:var(--bone-3)}
 .rail-wrap{position:relative;margin-top:clamp(26px,3vw,40px)}
@@ -178,8 +182,13 @@ html{scrollbar-color:var(--amber) var(--ground)}
 .took{margin-top:24px;padding-top:18px;border-top:1px dashed color-mix(in oklab,var(--bone) 35%,transparent)}
 .took .osd{color:var(--amber)}
 .took p{margin:6px 0 0;font-size:clamp(18px,1.45vw,21px);font-weight:600;line-height:1.4;max-width:46ch}
-.plink{display:inline-flex;margin-top:18px;gap:8px;align-items:center;font-weight:600}
-.plink svg{width:16px;height:16px}
+.plink{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 12px 10px 14px;border-radius:999px;background:var(--bone);color:var(--ground);text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 14px 26px -16px rgba(0,0,0,.8);transition:background .35s var(--ease),transform .35s var(--ease)}
+.plink .gl{width:20px;height:20px;flex:0 0 auto}
+.plink small{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.62;line-height:1.1}
+.plink b{display:block;font-weight:780;line-height:1.15}
+.plink .fl{width:34px;height:34px;padding:9px;border-radius:50%;background:var(--ground);color:var(--amber);flex:0 0 auto;transition:transform .35s var(--ease)}
+.plink:hover{background:var(--amber);transform:translateY(-2px)}
+.plink:hover .fl{transform:rotate(45deg)}
 .shot{position:relative;align-self:start;color:var(--c)}
 .shot .img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-s);background:rgba(11,13,18,.5);box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
 .shot img{width:100%;height:100%;object-fit:cover}
@@ -349,6 +358,8 @@ html{scrollbar-color:var(--amber) var(--ground)}
       <div>
         <h2 class="h2" id="t-rivia">Rivia <span class="osd yr">2023–hoy</span></h2>
         <p>Rivia es la junior empresa de LEINN: un equipo de 14 personas que lanza proyectos reales para clientes reales. Me encargo de la comunicación interna y externa, y de la cultura de equipo y de trabajo. Este último año de carrera llevo además la parte digital.</p>
+        <dl class="rdata"><dt class="osd">Dato</dt><dd>+250.000 € facturados</dd></dl>
+        <a class="plink" href="https://riviacompany.es" target="_blank" rel="noopener"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg><span><small>Ver la web</small><b>riviacompany.es</b></span><svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <span class="down">Todos los proyectos que vienen ahora nacieron aquí
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
       </div>
@@ -467,7 +478,7 @@ let cur=-1;
 
 function render(p,i){
   const sub=p.sub?'<div class="psub"><img src="'+p.sub.logo+'" alt="Ascend Aerial Films" loading="lazy"><div><b>'+p.sub.t+'</b><span>'+p.sub.s+'</span></div></div>':"";
-  const link=p.url?'<a class="plink" href="'+p.url+'" target="_blank" rel="noopener">'+p.urlt+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>':"";
+  const link=p.url?'<a class="plink" href="'+p.url+'" target="_blank" rel="noopener"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg><span><small>Ver la web</small><b>'+p.urlt+'</b></span><svg class="fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>':"";
   const media=p.video?'<video src="'+p.video+'" poster="'+p.poster+'" muted loop playsinline autoplay preload="metadata" aria-label="'+p.cap+'"></video>':'<img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'>';
   body.innerHTML=
    '<div><h3 class="ptitle">'+p.n+'</h3><p class="prole">'+p.r+'</p>'+
